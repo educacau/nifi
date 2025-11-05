@@ -1,0 +1,16 @@
+<div class="curve-selector-container">
+    <mat-form-field appearance="outline" class="curve-select-field">
+        <mat-label>Connection Style</mat-label>
+        <mat-select
+            [(value)]="selectedCurveType"
+            (selectionChange)="onCurveTypeChange($event.value)"
+            [matTooltip]="'Choose how connection lines are drawn'">
+            @for (option of curveOptions; track option.type) {
+                <mat-option [value]="option.type">
+                    <span class="curve-icon">{{ option.icon }}</span>
+                    <span class="curve-label">{{ option.label }}</span>
+                </mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+</div>

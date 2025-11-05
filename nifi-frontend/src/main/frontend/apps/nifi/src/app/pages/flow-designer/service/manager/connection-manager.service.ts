@@ -46,6 +46,7 @@ import { filter, Subject, switchMap, takeUntil } from 'rxjs';
 import { ComponentType, NiFiCommon, SelectOption } from '@nifi/shared';
 import { QuickSelectBehavior } from '../behavior/quick-select-behavior.service';
 import { ClusterConnectionService } from '../../../../service/cluster-connection.service';
+import { ConnectionCurveType, DEFAULT_CURVE_TYPE, CURVE_PREFERENCE_STORAGE_KEY } from './connection-curve-types';
 
 export class ConnectionRenderOptions {
     updatePath?: boolean;
@@ -84,6 +85,7 @@ export class ConnectionManager implements OnDestroy {
     private scale: number = INITIAL_SCALE;
 
     private lineGenerator: any;
+    private curveType: ConnectionCurveType = DEFAULT_CURVE_TYPE;
 
     private bendPointDrag: any;
     private endpointDrag: any;
@@ -103,16 +105,14 @@ export class ConnectionManager implements OnDestroy {
     ) {
         const self: ConnectionManager = this;
 
-        // define the line generator
-        this.lineGenerator = d3
-            .line()
-            .x(function (d: any) {
-                return d.x;
-            })
-            .y(function (d: any) {
-                return d.y;
-            })
-            .curve(d3.curveLinear);
+        // Load saved curve preference from localStorage
+        const savedCurveType = localStorage.getItem(CURVE_PREFERENCE_STORAGE_KEY);
+        if (savedCurveType && Object.values(ConnectionCurveType).includes(savedCurveType as ConnectionCurveType)) {
+            this.curveType = savedCurveType as ConnectionCurveType;
+        }
+
+        // Initialize the line generator with the current curve type
+        this.updateLineGenerator();
 
         // handle bend point drag events
         this.bendPointDrag = d3
@@ -2378,5 +2378,120 @@ export class ConnectionManager implements OnDestroy {
             updatePath: false,
             updateLabel: true
         });
+    }
+
+    /**
+     * Updates the line generator based on the current curve type.
+     * This method creates a new D3 line generator with the appropriate curve function.
+     * @private
+     */
+    private updateLineGenerator(): void {
+        let curve: any;
+
+        switch (this.curveType) {
+            case ConnectionCurveType.CATMULL_ROM:
+                // Centripetal Catmull-Rom spline (alpha = 0.5)
+                // Creates smooth curves that pass through all bend points
+                curve = d3.curveCatmullRom.alpha(0.5);
+                break;
+
+            case ConnectionCurveType.BASIS:
+                // Cubic basis spline (B-spline)
+                // Very smooth but doesn't pass exactly through bend points
+                curve = d3.curveBasis;
+                break;
+
+            case ConnectionCurveType.CARDINAL:
+                // Cardinal spline with moderate tension
+                // Good balance between smoothness and precision
+                curve = d3.curveCardinal.tension(0.5);
+                break;
+
+            case ConnectionCurveType.MONOTONE_X:
+                // Monotone cubic interpolation in X
+                // Prevents overshooting horizontally
+                curve = d3.curveMonotoneX;
+                break;
+
+            case ConnectionCurveType.MONOTONE_Y:
+                // Monotone cubic interpolation in Y
+                // Prevents overshooting vertically
+                curve = d3.curveMonotoneY;
+                break;
+
+            case ConnectionCurveType.STEP:
+                // Step function (horizontal first)
+                curve = d3.curveStep;
+                break;
+
+            case ConnectionCurveType.STEP_BEFORE:
+                // Step function (vertical first)
+                curve = d3.curveStepBefore;
+                break;
+
+            case ConnectionCurveType.STEP_AFTER:
+                // Step function (midpoint)
+                curve = d3.curveStepAfter;
+                break;
+
+            case ConnectionCurveType.NATURAL:
+                // Natural cubic spline
+                curve = d3.curveNatural;
+                break;
+
+            case ConnectionCurveType.BUNDLE:
+                // Bundle curve for edge bundling
+                // Beta = 0.85 creates strong bundling effect
+                curve = d3.curveBundle.beta(0.85);
+                break;
+
+            case ConnectionCurveType.LINEAR:
+            default:
+                // Linear interpolation (straight lines)
+                curve = d3.curveLinear;
+                break;
+        }
+
+        this.lineGenerator = d3
+            .line()
+            .x(function (d: any) {
+                return d.x;
+            })
+            .y(function (d: any) {
+                return d.y;
+            })
+            .curve(curve);
+    }
+
+    /**
+     * Sets the connection curve type and updates all connections.
+     * The preference is persisted to localStorage.
+     * @param type The curve type to use for all connections
+     * @public
+     */
+    public setCurveType(type: ConnectionCurveType): void {
+        if (this.curveType === type) {
+            return; // No change needed
+        }
+
+        this.curveType = type;
+
+        // Save preference to localStorage
+        localStorage.setItem(CURVE_PREFERENCE_STORAGE_KEY, type);
+
+        // Update the line generator with the new curve type
+        this.updateLineGenerator();
+
+        // Re-render all connections with the new curve
+        this.render({ updatePath: true, updateLabel: false });
+    }
+
+    /**
+     * Gets the current connection curve type.
+     * @returns The current curve type
+     * @public
+     */
+    public getCurveType(): ConnectionCurveType {
+        return this.curveType;
     }
 }

@@ -24,11 +24,12 @@ import {
 } from '../../../state/flow/flow.selectors';
 import { NavigationControl } from './navigation-control/navigation-control.component';
 import { OperationControl } from './operation-control/operation-control.component';
+import { CurveSelectorComponent } from './curve-selector/curve-selector.component';
 import { AsyncPipe } from '@angular/common';
 import { NiFiState } from '../../../../../state';
 
 /**
- * Graph controls component containing navigation and operation controls.
+ * Graph controls component containing navigation, operation controls, and curve selector.
  *
  * Uses OnPush change detection strategy for optimal performance.
  * All state is exposed as observables and consumed via async pipe in the template.
@@ -36,7 +37,7 @@ import { NiFiState } from '../../../../../state';
 @Component({
     selector: 'graph-controls',
     templateUrl: './graph-controls.component.html',
-    imports: [NavigationControl, OperationControl, AsyncPipe],
+    imports: [NavigationControl, OperationControl, CurveSelectorComponent, AsyncPipe],
     styleUrls: ['./graph-controls.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush
 })
