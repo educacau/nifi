@@ -1,0 +1,56 @@
+RELATORIO: TOP 50 COMPONENTES PRIORITARIOS PARA CONVERSAO ONPUSH
+================================================================
+
+ANALISE COMPLETA:
+- Total de componentes analisados: 90
+- Componentes ja com OnPush: 1 (FlowStatus)
+- Componentes para converter: 89
+
+DISTRIBUICAO POR PRIORIDADE:
+- HIGH priority:   55 componentes (61.8%)
+- MEDIUM priority: 34 componentes (38.2%)
+
+DISTRIBUICAO POR AREA:
+- Flow Designer:  52 componentes
+- Summary Pages:  20 componentes
+- Settings Pages: 17 componentes
+
+RECOMENDACOES:
+
+1. FASE 1 (CRITICA) - Flow Designer Canvas Components (39 componentes):
+   - Renderizacao frequente durante interacao do usuario
+   - Core para performance do canvas
+   - Impacto imediato em UX
+
+2. FASE 2 (ALTA) - Summary Tables (11 componentes):
+   - Tabelas com muitos dados
+   - Atualizacoes frequentes de status
+   - Melhoraria significativa em performance
+
+3. FASE 3 (MEDIA) - Settings & Controllers (10 componentes):
+   - Componentes de configuracao
+   - Menos frequente mudancas, mas ainda beneficiados
+
+PROXIMOS PASSOS:
+
+1. Converter primeiro os 39 componentes do Flow Designer (HIGH priority)
+   - Focsar em: Canvas, Header, Footer e componentes de conexao
+   - Testar mudancas de estado com ChangeDetectorRef.markForCheck()
+
+2. Converter os 11 componentes de tabelas do Summary
+   - Validar deteccao de mudancas de dados
+   - Testar com trackBy functions
+
+3. Revisar componentes MEDIUM priority
+   - Avaliar impacto em cada caso
+   - Adaptar conforme necessario
+
+CHECKLIST PARA CONVERSAO:
+- [ ] Adicionar ChangeDetectionStrategy.OnPush ao decorador @Component
+- [ ] Verificar se precisa de ChangeDetectorRef injecao
+- [ ] Testar detectAllChanges() ou markForCheck() quando necessario
+- [ ] Validar templates para async pipes e ngFor
+- [ ] Testar em ambiente real com dados de producao
+- [ ] Executar suite de testes
+- [ ] Performance profiling antes/depois
+

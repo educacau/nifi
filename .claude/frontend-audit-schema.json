@@ -1,0 +1,66 @@
+{
+  "project": {
+    "name": "string",
+    "framework": "React | Vue | Svelte | Angular | Outro",
+    "type": "SPA | SSR | SSG | Híbrido",
+    "language": "TypeScript | JavaScript | Misto",
+    "buildTool": "Vite | Webpack | SWC | Angular CLI | Outro",
+    "dependencies": {
+      "ui": ["string"],
+      "state": ["string"],
+      "forms": ["string"],
+      "testing": ["string"]
+    }
+  },
+  "scores": {
+    "architecture": "number (0-10)",
+    "performance": "number (0-10)",
+    "ux_a11y": "number (0-10)",
+    "tests": "number (0-10)",
+    "ci_cd": "number (0-10)",
+    "documentation": "number (0-10)"
+  },
+  "issues": [
+    {
+      "severity": "critical | moderate | optional",
+      "category": "architecture | performance | ux | a11y | testing | tooling | ci_cd",
+      "description": "string",
+      "file": "string (opcional)",
+      "line": "number (opcional)",
+      "recommendation": "string"
+    }
+  ],
+  "summary": {
+    "globalScore": "number (0-100)",
+    "findingsCount": "number",
+    "criticalIssues": "number",
+    "moderateIssues": "number",
+    "optionalIssues": "number"
+  },
+  "recommendations": [
+    {
+      "priority": "alta | média | baixa",
+      "area": "string",
+      "action": "string",
+      "impact": "string",
+      "estimatedEffort": "string"
+    }
+  ],
+  "performance": {
+    "coreWebVitals": {
+      "lcp": "number (ms)",
+      "cls": "number",
+      "fid": "number (ms)"
+    },
+    "bundleSizeMB": "number",
+    "imagesOptimized": "boolean",
+    "lazyLoadingImplemented": "boolean",
+    "ssrEnabled": "boolean"
+  },
+  "auditMetadata": {
+    "date": "ISODate",
+    "auditor": "Frontend Multistack Architect Agent v1.0",
+    "repository": "string (URL opcional)",
+    "environment": "local | staging | production"
+  }
+}

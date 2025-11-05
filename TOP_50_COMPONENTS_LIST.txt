@@ -1,0 +1,80 @@
+TOP 50 COMPONENTES PRIORITARIOS PARA CONVERSAO ONPUSH
+======================================================
+
+ID  | Prioridade | Nome do Componente                | Area               | ngFor
+====|============|===================================|====================|=======
+ 1  | MEDIUM     | FlowDesigner                      | FLOW_DESIGNER      |   0
+ 2  | HIGH       | Canvas                            | FLOW_DESIGNER      |   0
+ 3  | HIGH       | ChangeColorDialog                 | FLOW_DESIGNER      |   0
+ 4  | HIGH       | FooterComponent                   | FLOW_DESIGNER      |   0
+ 5  | HIGH       | GraphControls                     | FLOW_DESIGNER      |   0
+ 6  | HIGH       | Birdseye                          | FLOW_DESIGNER      |   0
+ 7  | HIGH       | NavigationControl                 | FLOW_DESIGNER      |   0
+ 8  | HIGH       | OperationControl                  | FLOW_DESIGNER      |   0
+ 9  | HIGH       | FlowAnalysisDrawerComponent       | FLOW_DESIGNER      |   0
+10  | HIGH       | ViolationDetailsDialogComponent   | FLOW_DESIGNER      |   0
+11  | HIGH       | HeaderComponent                   | FLOW_DESIGNER      |   0
+12  | HIGH       | NewCanvasItem                     | FLOW_DESIGNER      |   0
+13  | HIGH       | Search                            | FLOW_DESIGNER      |   0
+14  | HIGH       | CreateConnection                  | FLOW_DESIGNER      |   0
+15  | HIGH       | DestinationFunnel                 | FLOW_DESIGNER      |   0
+16  | HIGH       | DestinationOutputPort             | FLOW_DESIGNER      |   0
+17  | HIGH       | DestinationProcessGroup           | FLOW_DESIGNER      |   0
+18  | HIGH       | DestinationProcessor              | FLOW_DESIGNER      |   0
+19  | HIGH       | DestinationRemoteProcessGroup     | FLOW_DESIGNER      |   0
+20  | HIGH       | EditConnectionComponent           | FLOW_DESIGNER      |   0
+21  | HIGH       | Prioritizers                      | FLOW_DESIGNER      |   0
+22  | HIGH       | SourceFunnel                      | FLOW_DESIGNER      |   0
+23  | HIGH       | SourceInputPort                   | FLOW_DESIGNER      |   0
+24  | HIGH       | SourceProcessGroup                | FLOW_DESIGNER      |   0
+25  | HIGH       | SourceProcessor                   | FLOW_DESIGNER      |   0
+26  | HIGH       | SourceRemoteProcessGroup          | FLOW_DESIGNER      |   0
+27  | HIGH       | ImportFromRegistry                | FLOW_DESIGNER      |   4
+28  | HIGH       | SaveVersionDialog                 | FLOW_DESIGNER      |   2
+29  | HIGH       | EditLabel                         | FLOW_DESIGNER      |   0
+30  | HIGH       | CreatePort                        | FLOW_DESIGNER      |   0
+31  | HIGH       | EditPort                          | FLOW_DESIGNER      |   0
+32  | HIGH       | CreateProcessGroup                | FLOW_DESIGNER      |   0
+33  | HIGH       | EditProcessGroup                  | FLOW_DESIGNER      |   0
+34  | HIGH       | GroupComponent                    | FLOW_DESIGNER      |   0
+35  | HIGH       | CreateProcessor                   | FLOW_DESIGNER      |   0
+36  | HIGH       | EditProcessor                     | FLOW_DESIGNER      |   0
+37  | HIGH       | RunDurationSlider                 | FLOW_DESIGNER      |   0
+38  | HIGH       | CreateRemoteProcessGroup          | FLOW_DESIGNER      |   0
+39  | HIGH       | EditRemoteProcessGroup            | FLOW_DESIGNER      |   0
+40  | HIGH       | ConnectionClusterTable            | SUMMARY            |   0
+41  | HIGH       | PortClusterTable                  | SUMMARY            |   0
+42  | HIGH       | ProcessGroupClusterTable          | SUMMARY            |   0
+43  | HIGH       | ProcessorClusterTable             | SUMMARY            |   0
+44  | HIGH       | RemoteProcessGroupClusterTable    | SUMMARY            |   0
+45  | HIGH       | PortStatusTable                   | SUMMARY            |   0
+46  | HIGH       | SummaryTableFilter                | SUMMARY            |   0
+47  | HIGH       | ConnectionStatusTable             | SUMMARY            |   0
+48  | HIGH       | ProcessGroupStatusTable           | SUMMARY            |   0
+49  | HIGH       | ProcessorStatusTable              | SUMMARY            |   0
+50  | HIGH       | RemoteProcessGroupStatusTable     | SUMMARY            |   0
+
+
+RESUMO POR AREA
+===============
+
+Flow Designer (39 componentes):
+  - HIGH: Canvas, Header, Footer, Controls, Connection items, etc.
+  - MEDIUM: FlowDesigner (raiz)
+
+Summary Pages (11 componentes):
+  - HIGH: Todas as tabelas de status e cluster
+
+Settings Pages: (Nenhum no top 50)
+
+PROXIMAS 39 POSICOES (51-89) SAO COMPONENTES MEDIUM PRIORITY:
+- Flow Designer UI components
+- Settings table components
+- Registry client tables
+- Parameter provider tables
+- Reporting task tables
+
+Para a lista completa incluindo MEDIUM priority, consulte:
+  - components_onpush_priority.json
+  - ONPUSH_CONVERSION_GUIDE.md
+

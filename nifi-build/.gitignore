@@ -1,0 +1,9 @@
+# Build logs
+logs/*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Keep directory structure
+!logs/.gitkeep

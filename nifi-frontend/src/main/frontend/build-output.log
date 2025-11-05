@@ -1,0 +1,196 @@
+
+> nifi-frontend@0.0.0 build
+> nx build --verbose
+
+
+ NX   Running target build for project nifi and 2 tasks it depends on:
+
+
+
+> nx run shared:build-grammar
+
+> lezer-generator src/services/codemirror-nifi-language/nfel/nfel.grammar --typeScript -o src/services/codemirror-nifi-language/nfel/nfel.ts
+
+Wrote src/services/codemirror-nifi-language/nfel/nfel.ts and src/services/codemirror-nifi-language/nfel/nfel.terms.ts
+
+> nx run shared:build:production  [local cache]
+
+[34mBuilding Angular Package[39m
+[37m[39m
+[37m------------------------------------------------------------------------------[39m
+[37mBuilding entry point '@nifi/shared'[39m
+[37m------------------------------------------------------------------------------[39m
+- Compiling with Angular sources in Ivy full compilation mode.
+[32m✔[39m Compiling with Angular sources in Ivy full compilation mode.
+- Copying assets
+[32m✔[39m Copying assets
+- Writing package manifest
+[32m✔[39m Writing package manifest
+[32m✔[39m Built @nifi/shared
+[32m[39m
+[32m------------------------------------------------------------------------------[39m
+[32mBuilt Angular Package[39m
+[32m - from: C:/Projetos/nifi-2.6.0/nifi-frontend/src/main/frontend/libs/shared[39m
+[32m - to:   C:/Projetos/nifi-2.6.0/nifi-frontend/src/main/frontend/dist/libs/shared[39m
+[32m------------------------------------------------------------------------------[39m
+[37m[37m[39m[37m[39m
+[37m[37mBuild at: [1m2025-11-04T00:00:33.192Z[22m - Time: [1m15390[22mms[39m[37m[39m
+[37m[37m[39m[37m[39m
+
+> nx run nifi:build:production
+
+[33m❯[39m Building...
+  
+polyfills-OQVFUOR5.js  33.7kb
+Done in 677ms
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/destination/destination-processor/destination-processor.component.ts:45:0:
+      45 │ changeDetection: ChangeDetectionStrategy.OnPush
+         ╵ ~~~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected.
+ [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/edit-connection/edit-connection.component.ts:91:0:
+      91 │ changeDetection: ChangeDetectionStrategy.OnPush,
+         ╵ ~~~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/prioritizers/prioritizers.component.ts:57:0:
+      57 │ changeDetection: ChangeDetectionStrategy.OnPush,
+         ╵ ~~~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-funnel/source-funnel.component.ts:45:0:
+      45 │ changeDetection: ChangeDetectionStrategy.OnPush
+         ╵ ~~~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-input-port/source-input-port.component.ts:45:0:
+      45 │ changeDetection: ChangeDetectionStrategy.OnPush
+         ╵ ~~~~~~~~~~~~~~~
+X [ERROR] TS1117: An object literal cannot have multiple properties with the same name. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-process-group/source-process-group.component.ts:41:0:
+      41 │ changeDetection: ChangeDetectionStrategy.OnPush,
+         ╵ ~~~~~~~~~~~~~~~
+X [ERROR] TS1117: An object literal cannot have multiple properties with the same name. 
+[plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-process-group/source-process-group.component.ts:42:4:
+      42 │     changeDetection: ChangeDetectionStrategy.OnPush,
+         ╵     ~~~~~~~~~~~~~~~
+X [ERROR] TS1117: An object literal cannot have multiple properties with the same name. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-process-group/source-process-group.component.ts:50:4:
+      50 │     changeDetection: ChangeDetectionStrategy.OnPush
+         ╵     ~~~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/flow/import-from-registry/import-from-registry.component.ts:90:0:
+      90 │ changeDetection: ChangeDetectionStrategy.OnPush,
+         ╵ ~~~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/flow/save-version-dialog/save-version-dialog.component.ts:64:0:
+      64 │ changeDetection: ChangeDetectionStrategy.OnPush,
+         ╵ ~~~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/process-group/edit-process-group/edit-process-group.component.ts:64:0:
+      64 │ changeDetection
+: ChangeDetectionStrategy.OnPush,
+         ╵ ~~~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/process-group/group-components/group-components.component.ts:55:0:
+      55 │ changeDetection: ChangeDetectionStrategy.OnPush,
+         ╵ ~~~~~~~~~~~~~~~
+12 errors
+[32m✔[39m Building...
+[37mApplication bundle generation failed. [84.026 seconds][39m
+[37m[39m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/destination/destination-processor/destination-processor.component.ts:45:0:[39m[22m
+[1m[31m[37m      45 │ [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush[39m[22m
+[1m[31m         ╵ [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/edit-connection/edit-connection.component.ts:91:0:[39m[22m
+[1m[31m[37m      91 │ [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush,[39m[22m
+[1m[31m         ╵ [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/prioritizers/prioritizers.component.ts:57:0:[39m[22m
+[1m[31m[37m      57 │ [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush,[39m[22m
+[1m[31m         ╵ [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-funnel/source-funnel.component.ts:45:0:[39m[22m
+[1m[31m[37m      45 │ [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush[39m[22m
+[1m[31m         ╵ [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-input-port/source-input-port.component.ts:45:0:[39m[22m
+[1m[31m[37m      45 │ [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush[39m[22m
+[1m[31m         ╵ [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1117: An object literal cannot have multiple properties with the same name.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/sou[39m[22m
+[1m[31mrce/source-process-group/source-process-group.component.ts:41:0:[39m[22m
+[1m[31m[37m      41 │ [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush,[39m[22m
+[1m[31m         ╵ [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1117: An object literal cannot have multiple properties with the same name.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-process-group/source-process-group.component.ts:42:4:[39m[22m
+[1m[31m[37m      42 │     [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush,[39m[22m
+[1m[31m         ╵     [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1117: An object literal cannot have multiple properties with the same name.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-process-group/source-process-group.component.ts:50:4:[39m[22m
+[1m[31m[37m      50 │     [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush[39m[22m
+[1m[31m         ╵     [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/flow/import-from-registry/import-from-registry.component.ts:90:0:[39m[22m
+[1m[31m[37m      90 │ [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush,[39m[22m
+[1m[31m         ╵ [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/flow/save-version-dialog/save-version-dialog.component.ts:64:0:[39m[22m
+[1m[31m[37m      64 │ [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush,[39m[22m
+[1m[31m         ╵ [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/process-group/edit-process-group/edit-process-group.component.ts:64:0:[39m[22m
+[1m[31m[37m      64 │ [32mchangeDe[39m[22m[1m[31mtection[37m: ChangeDetectionStrategy.OnPush,[39m[22m
+[1m[31m         ╵ [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/process-group/group-components/group-components.component.ts:55:0:[39m[22m
+[1m[31m[37m      55 │ [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush,[39m[22m
+[1m[31m         ╵ [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+
+
+
+ NX   Running target build for project nifi and 2 tasks it depends on failed
+
+Failed tasks:
+
+- nifi:build:production
+
+Hint: run the command with --verbose for more details.
+

@@ -1,0 +1,1 @@
+- SEMPRE utilizar PARALELISMO quando POSSIVEL

@@ -1,0 +1,241 @@
+
+> nifi-frontend@0.0.0 build
+> nx build --verbose
+
+
+ NX   Running target build for project nifi and 2 tasks it depends on:
+
+
+
+> nx run shared:build-grammar
+
+> lezer-generator src/services/codemirror-nifi-language/nfel/nfel.grammar --typeScript -o src/services/codemirror-nifi-language/nfel/nfel.ts
+
+Wrote src/services/codemirror-nifi-language/nfel/nfel.ts and src/services/codemirror-nifi-language/nfel/nfel.terms.ts
+
+> nx run shared:build:production  [local cache]
+
+[34mBuilding Angular Package[39m
+[37m[39m
+[37m------------------------------------------------------------------------------[39m
+[37mBuilding entry point '@nifi/shared'[39m
+[37m------------------------------------------------------------------------------[39m
+- Compiling with Angular sources in Ivy full compilation mode.
+[32m✔[39m Compiling with Angular sources in Ivy full compilation mode.
+- Copying assets
+[32m✔[39m Copying assets
+- Writing package manifest
+[32m✔[39m Writing package manifest
+[32m✔[39m Built @nifi/shared
+[32m[39m
+[32m------------------------------------------------------------------------------[39m
+[32mBuilt Angular Package[39m
+[32m - from: C:/Projetos/nifi-2.6.0/nifi-frontend/src/main/frontend/libs/shared[39m
+[32m - to:   C:/Projetos/nifi-2.6.0/nifi-frontend/src/main/frontend/dist/libs/shared[39m
+[32m------------------------------------------------------------------------------[39m
+[37m[37m[39m[37m[39m
+[37m[37mBuild at: [1m2025-11-04T00:00:33.192Z[22m - Time: [1m15390[22mms[39m[37m[39m
+[37m[37m[39m[37m[39m
+
+> nx run nifi:build:production
+
+[33m❯[39m Building...
+  
+polyfills-OQVFUOR5.js  33.7kb
+Done in 1243ms
+X [ERROR] TS1117: An object literal cannot have multiple properties with the same name. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-process-group/source-process-group.component.ts:48:4:
+      48 │     changeDetection: ChangeDetectionStrategy.OnPush
+         ╵     ~~~~~~~~~~~~~~~
+X [ERROR] TS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules. [plugin angular-compiler]
+    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/processor/edit-processor/edit-processor.component.ts:101:8:
+      101 │         PropertyTable,
+          ╵         ~~~~~~~~~~~~~
+X [ERROR] TS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules. [plugin angular-compiler]
+    apps/nifi/src/app/pages/settings/ui/flow-analysis-rules/edit-flow-analysis-rule/edit-flow-analysis-rule.component.ts:68:8:
+      68 │         PropertyTable,
+         ╵         ~~~~~~~~~~~~~
+X [ERROR] TS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules. [plugin angular-compiler]
+    apps/nifi/src/app/pages/settings/ui/parameter-providers/edit-parameter-provider/edit-parameter-provider.component.ts:76:8:
+      76 │         PropertyTable,
+         ╵         ~~~~~~~~~~~~~
+X [ERROR] TS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules. [plugin angular-compiler]
+    apps/nifi/src/app/pages/settings/ui/registry-clients/edit-registry-client/edit-registry-client.component.ts:65:8:
+      65 │         PropertyTable,
+         ╵         ~~~~~~~~~~~~~
+X [ERROR] TS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules. [plugin angular-compiler]
+    apps/nifi/src/app/pages/settings/ui/reporting-tasks/edit-reporting-task/edit-reporting-task.component.ts:72:8:
+      72 │         PropertyTable,
+         ╵         ~~~~~~~~~~~~~
+X [ERROR] TS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules. [plugin angular-compiler]
+    apps/nifi/src/app/ui/common/controller-service/edit-controller-service/edit-controller-service.component.ts:69:8:
+      69 │         PropertyTable,
+         ╵         ~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/ui/common/property-table/property-table.component.ts:91:4:
+      91 │     
+changeDetection: ChangeDetectionStrategy.OnPush
+         ╵     ~~~~~~~~~~~~~~~
+X [ERROR] TS-991010: changeDetection must be a member of ChangeDetectionStrategy enum from @angular/core
+  Value could not be determined statically. [plugin angular-compiler]
+    apps/nifi/src/app/ui/common/property-table/property-table.component.ts:91:21:
+      91 │     changeDetection: ChangeDetectionStrategy.OnPush
+         ╵                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Unknown reference.
+    apps/nifi/src/app/ui/common/property-table/property-table.component.ts:91:21:
+      91 │     changeDetection: ChangeDetectionStrategy.OnPush
+         ╵                      ~~~~~~~~~~~~~~~~~~~~~~~
+X [ERROR] TS2304: Cannot find name 'ChangeDetectionStrategy'. [plugin angular-compiler]
+    apps/nifi/src/app/ui/common/property-table/property-table.component.ts:91:21:
+      91 │     changeDetection: ChangeDetectionStrategy.OnPush
+         ╵                      ~~~~~~~~~~~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/ui/common/provenance-event-dialog/provenance-event-dialog.component.ts:48:4:
+      48 │     changeDetection: ChangeDetectionStrategy.OnPush
+         ╵     ~~~~~~~~~~~~~~~
+X [ERROR] 
+TS-991010: changeDetection must be a member of ChangeDetectionStrategy enum from @angular/core
+  Value could not be determined statically. [plugin angular-compiler]
+    apps/nifi/src/app/ui/common/status-history/status-history.component.ts:81:21:
+      81 │     changeDetection: ChangeDetectionStrategy.OnPush
+         ╵                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Unknown reference.
+    apps/nifi/src/app/ui/common/status-history/status-history.component.ts:81:21:
+      81 │     changeDetection: ChangeDetectionStrategy.OnPush
+         ╵                      ~~~~~~~~~~~~~~~~~~~~~~~
+X [ERROR] TS2304: Cannot find name 'ChangeDetectionStrategy'. [plugin angular-compiler]
+    apps/nifi/src/app/ui/common/status-history/status-history.component.ts:81:21:
+      81 │     changeDetection: ChangeDetectionStrategy.OnPush
+         ╵                      ~~~~~~~~~~~~~~~~~~~~~~~
+X [ERROR] TS1005: ',' expected. [plugin angular-compiler]
+    apps/nifi/src/app/ui/common/tabbed-dialog/tabbed-dialog.component.ts:25:4:
+      25 │     changeDetection: ChangeDetectionStrategy.OnPush
+         ╵     ~~~~~~~~~~~~~~~
+14 errors
+[32m✔[39m Building...
+[37mApplication bundle generation failed. [152.662 seconds][39m
+[37m[39m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1117: An object literal cannot have multiple properties with the same name.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/connection/source/source-process-group/source-process-group.component.ts:48:4:[39m[22m
+[1m[31m[37m      48 │     [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush[39m[22m
+[1m[31m         ╵     [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/flow-designer/ui/canvas/items/processor/edit-processor/edit-processor.component.ts:101:8:[39m[22m
+[1m[31m[37m      101 │         [32mPropertyTable[37m,[39m[22m
+[1m[31m          ╵         [32m~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/settings/ui/flow-analysis-rules/edit-flow-analysis-rule/edit-flow-analysis-rule.component.ts:68:8:[39m[22m
+[1m[31m[37m      68 │         [32mPropertyTable[37m,[39m[22m
+[1m[31m         ╵         [32m~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/settings/ui/parameter-providers/edit-parameter-provider/edit-parameter-provider.component.ts:76:8:[39m[22m
+[1m[31m[37m      76 │         [32mPropertyTable[37m,[39m[22m
+[1m[31m         ╵         [32m~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/settings/ui/registry-clients/edit-registry-client/edit-registry-client.component.ts:65:8:[39m[22m
+[1m[31m[37m      65 │         [32mProper[39m[22m
+[1m[31mtyTable[37m,[39m[22m
+[1m[31m         ╵         [32m~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/pages/settings/ui/reporting-tasks/edit-reporting-task/edit-reporting-task.component.ts:72:8:[39m[22m
+[1m[31m[37m      72 │         [32mPropertyTable[37m,[39m[22m
+[1m[31m         ╵         [32m~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS-992012: Component imports must be standalone components, directives, pipes, or must be NgModules.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/ui/common/controller-service/edit-controller-service/edit-controller-service.component.ts:69:8:[39m[22m
+[1m[31m[37m      69 │         [32mPropertyTable[37m,[39m[22m
+[1m[31m         ╵         [32m~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/ui/common/property-table/property-table.component.ts:91:4:[39m[22m
+[1m[31m[37m      91 │     [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush[39m[22m
+[1m[31m         ╵     [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS-991010: changeDetection must be a member of ChangeDetectionStrategy enum from @angular/core[39m[22m
+[1m[31m  Value could not be determined statically.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/ui/common/property-table/property-table.component.ts:91:21:[39m[22m
+[1m[31m[37m      91 │     changeDetection: [32mChangeDetectionStrategy.OnPush[37m[39m[22m
+[1m[31m         ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m  Unknown reference.[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/ui/common/property-table/property-table.component.ts:91:21:[39m[22m
+[1m[31m[37m      91 │     changeDetection: [32mChangeDetectionStrategy[37m.OnPush[39m[22m
+[1m[31m         ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'ChangeDetectionStrategy'.[0m [1m[35m[39m[22m[1m[31m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/ui/common/property-table/property-table.component.ts:91:21:[39m[22m
+[1m[31m[37m      91 │     changeDetection: [32mChangeDetectionStrategy[37m.OnPush[39m[22m
+[1m[31m         ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/ui/common/provenance-event-dialog/provenance-event-dialog.component.ts:48:4:[39m[22m
+[1m[31m[37m      48 │     [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush[39m[22m
+[1m[31m         ╵     [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS-991010: changeDetection must be a member of ChangeDetectionStrategy enum from @angular/core[39m[22m
+[1m[31m  Value could not be determined statically.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/ui/common/status-history/status-history.component.ts:81:21:[39m[22m
+[1m[31m[37m      81 │     changeDetection: [32mChangeDetectionStrategy.OnPush[37m[39m[22m
+[1m[31m         ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m  Unknown reference.[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/ui/common/status-history/status-history.component.ts:81:21:[39m[22m
+[1m[31m[37m      81 │     changeDetection: [32mChangeDetectionStrategy[37m.OnPush[39m[22m
+[1m[31m         ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'ChangeDetectionStrategy'.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/ui/common/status-history/status-history.component.ts:81:21:[39m[22m
+[1m[31m[37m      81 │     changeDetection: [32mChangeDetectionStrategy[37m.OnPush[39m[22m
+[1m[31m         ╵                      [32m~~~~~~~~~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m    apps/nifi/src/app/ui/common/tabbed-dialog/tabbed-dialog.component.ts:25:4:[39m[22m
+[1m[31m[37m      25 │     [32mchangeDetection[37m: ChangeDetectionStrategy.OnPush[39m[22m
+[1m[31m         ╵     [32m~~~~~~~~~~~~~~~[0m[39m[22m
+[1m[31m[39m[22m
+[1m[31m[39m[22m
+
+
+
+ NX   Running target build for project nifi and 2 tasks it depends on failed
+
+Failed tasks:
+
+- nifi:build:production
+
+Hint: run the command with --verbose for more details.
+

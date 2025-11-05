@@ -1,0 +1,164 @@
+# Example GitHub Actions Workflow for Apache NiFi Build
+# Copy this file to .github/workflows/build.yml to enable CI/CD
+
+name: Apache NiFi Build
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:  # Allow manual triggers
+
+env:
+  JAVA_VERSION: '21'
+  MAVEN_VERSION: '3.9.6'
+
+jobs:
+  build-windows:
+    name: Build on Windows
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up JDK ${{ env.JAVA_VERSION }}
+      uses: actions/setup-java@v4
+      with:
+        java-version: ${{ env.JAVA_VERSION }}
+        distribution: 'temurin'
+        cache: 'maven'
+
+    - name: Set up Maven
+      uses: stCarolas/setup-maven@v5
+      with:
+        maven-version: ${{ env.MAVEN_VERSION }}
+
+    - name: Validate environment
+      run: |
+        java -version
+        mvn -version
+        echo "JAVA_HOME=$env:JAVA_HOME"
+
+    - name: Build NiFi (without tests)
+      run: nifi-build\build.bat --clean --skip-tests
+      shell: cmd
+
+    - name: Upload build artifacts
+      if: success()
+      uses: actions/upload-artifact@v4
+      with:
+        name: nifi-build-windows
+        path: nifi-assembly/target/nifi-*-bin.zip
+        retention-days: 7
+
+    - name: Upload build logs
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-logs-windows
+        path: nifi-build/logs/*.log
+        retention-days: 7
+
+  build-with-tests:
+    name: Build with Tests
+    runs-on: windows-latest
+    timeout-minutes: 90
+    if: github.event_name == 'pull_request'
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up JDK ${{ env.JAVA_VERSION }}
+      uses: actions/setup-java@v4
+      with:
+        java-version: ${{ env.JAVA_VERSION }}
+        distribution: 'temurin'
+        cache: 'maven'
+
+    - name: Set up Maven
+      uses: stCarolas/setup-maven@v5
+      with:
+        maven-version: ${{ env.MAVEN_VERSION }}
+
+    - name: Build NiFi with tests
+      run: nifi-build\build.bat --clean
+      shell: cmd
+
+    - name: Publish test results
+      if: always()
+      uses: EnricoMi/publish-unit-test-result-action/composite@v2
+      with:
+        files: '**/target/surefire-reports/*.xml'
+
+    - name: Upload build logs
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-logs-with-tests
+        path: nifi-build/logs/*.log
+        retention-days: 7
+
+  build-full-check:
+    name: Full Build with Quality Checks
+    runs-on: windows-latest
+    timeout-minutes: 120
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up JDK ${{ env.JAVA_VERSION }}
+      uses: actions/setup-java@v4
+      with:
+        java-version: ${{ env.JAVA_VERSION }}
+        distribution: 'temurin'
+        cache: 'maven'
+
+    - name: Set up Maven
+      uses: stCarolas/setup-maven@v5
+      with:
+        maven-version: ${{ env.MAVEN_VERSION }}
+
+    - name: Full build with contrib-check
+      run: nifi-build\build.bat --full
+      shell: cmd
+
+    - name: Upload build artifacts
+      if: success()
+      uses: actions/upload-artifact@v4
+      with:
+        name: nifi-build-full
+        path: |
+          nifi-assembly/target/nifi-*-bin.zip
+          nifi-assembly/target/nifi-*-bin/
+        retention-days: 30
+
+    - name: Upload build logs
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-logs-full
+        path: nifi-build/logs/*.log
+        retention-days: 30
+
+  notify:
+    name: Notify Build Status
+    runs-on: ubuntu-latest
+    needs: [build-windows, build-with-tests, build-full-check]
+    if: always()
+
+    steps:
+    - name: Send notification
+      uses: 8398a7/action-slack@v3
+      if: always()
+      with:
+        status: ${{ job.status }}
+        text: 'NiFi Build ${{ job.status }}'
+        webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}

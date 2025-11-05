@@ -1,0 +1,252 @@
+
+> nifi-frontend@0.0.0 build
+> nx build --verbose
+
+
+ NX   Running target build for project nifi and 2 tasks it depends on:
+
+
+
+> nx run shared:build-grammar
+
+> lezer-generator src/services/codemirror-nifi-language/nfel/nfel.grammar --typeScript -o src/services/codemirror-nifi-language/nfel/nfel.ts
+
+Wrote src/services/codemirror-nifi-language/nfel/nfel.ts and src/services/codemirror-nifi-language/nfel/nfel.terms.ts
+
+> nx run shared:build:production
+
+[34mBuilding Angular Package[39m
+[37m[39m
+[37m------------------------------------------------------------------------------[39m
+[37mBuilding entry point '@nifi/shared'[39m
+[37m------------------------------------------------------------------------------[39m
+- Compiling with Angular sources in Ivy full compilation mode.
+[32m✔[39m Compiling with Angular sources in Ivy full compilation mode.
+- Copying assets
+[32m✔[39m Copying assets
+- Writing package manifest
+[32m✔[39m Writing package manifest
+[32m✔[39m Built @nifi/shared
+[32m[39m
+[32m------------------------------------------------------------------------------[39m
+[32mBuilt Angular Package[39m
+[32m - from: C:/Projetos/nifi-2.6.0/nifi-frontend/src/main/frontend/libs/shared[39m
+[32m - to:   C:/Projetos/nifi-2.6.0/nifi-frontend/src/main/frontend/dist/libs/shared[39m
+[32m------------------------------------------------------------------------------[39m
+[37m[37m[39m[37m[39m
+[37m[37mBuild at: [1m2025-11-04T15:03:48.357Z[22m - Time: [1m16537[22mms[39m[37m[39m
+[37m[37m[39m[37m[39m
+
+> nx run nifi:build:production
+
+[33m❯[39m Building...
+  polyfills-OQVFUOR5.js  
+33.7kb
+Done in 489ms
+  chunk-4IO5DRLQ.js  479.1kb
+  chunk-HTWXXJW5.js  323.0kb
+  chunk-TBEN2BFM.js  293.1kb
+  main-ESJ5I3T7.js
+   202.5kb
+  chunk-Y5KDSZ2C.js  200.6kb
+  ...and 115 more output files...
+Done in 103829ms
+[32m✔[39m Building...
+[37m[1mInitial chunk files[22m  [2m | [22m[1mNames[22m                            [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m[39m
+[37m[32mchunk-4IO5DRLQ.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m490.63 kB[39m[37m[2m | [22m              [36m121.29 kB[39m[37m[39m
+[37m[32mchunk-HTWXXJW5.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m330.79 kB[39m[37m[2m | [22m               [36m90.83 kB[39m[37m[39m
+[37m[32mmain-ESJ5I3T7.js[39m[37m     [2m | [22m[2mmain[22m                             [2m | [22m[36m207.32 kB[39m[37m[2m | [22m               [36m49.03 kB[39m[37m[39m
+[37m[32mstyles-QWKPIM3O.css[39m[37m  [2m | [22m[2mstyles[22m                           [2m | [22m[36m154.02 kB[39m[37m[2m | [22m               [36m19.27 kB[39m[37m[39m
+[37m[32mchunk-SYCBYTGS.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m95.95 kB[39m[37m[2m | [22m               [36m28.32 kB[39m[37m[39m
+[37m[32mchunk-NI3WNOKE.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m61.01 kB[39m[37m[2m | [22m               [36m10.57 kB[39m[37m[39m
+[37m[32mchunk-YVRXIUSC.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m56.74 kB[39m[37m[2m | [22m                [36m9.47 kB[39m[37m[39m
+[37m[32mchunk-5HO6A6RT.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m54.76 kB[39m[37m[2m | [22m               [36m13.11 kB[39m[37m[39m
+[37m[32mchunk-AUHP5Q2G.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m51.47 kB[39m[37m[2m | [22m               [36m14.58 kB[39m[37m[39m
+[37m[32mchunk-INIBYDBX.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m40.72 kB[39m[37m[2m | [22m                [36m8.79 kB[39m[37m[39m
+[37m[32mchunk-M4ESIRAH.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m36.52 kB[39m[37m[2m | [22m                [36m8.85 kB[39m[37m[39m
+[37m[32mpolyfills-OQVFUOR5.js[39m[37m[2m | [22m[2mpolyfills[2[39m
+[37m2m                        [2m | [22m [36m34.52 kB[39m[37m[2m | [22m               [36m11.28 kB[39m[37m[39m
+[37m[32mchunk-QKX644R2.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m31.38 kB[39m[37m[2m | [22m                [36m6.05 kB[39m[37m[39m
+[37m[32mchunk-OQGXMQDQ.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m28.60 kB[39m[37m[2m | [22m                [36m6.70 kB[39m[37m[39m
+[37m[32mchunk-TLLWLRKT.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m28.45 kB[39m[37m[2m | [22m                [36m3.71 kB[39m[37m[39m
+[37m[32mchunk-U3TD4E4Z.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m23.98 kB[39m[37m[2m | [22m                [36m6.53 kB[39m[37m[39m
+[37m[32mchunk-EQCGTZU7.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m20.74 kB[39m[37m[2m | [22m                [36m4.09 kB[39m[37m[39m
+[37m[32mchunk-GWRKEKD4.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m17.54 kB[39m[37m[2m | [22m                [36m4.72 kB[39m[37m[39m
+[37m[32mchunk-ARGPJSFL.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m11.09 kB[39m[37m[2m | [22m                [36m2.55 kB[39m[37m[39m
+[37m[32mchunk-XBCSW4DB.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m10.77 kB[39m[37m[2m | [22m                [36m2.86 kB[39m[37m[39m
+[37m[32mchunk-4M5JI3NN.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m10.38 kB[39m[37m[2m | [22m                [36m2.97 kB[39m[37m[39m
+[37m[32mchunk-FCC2HDBH.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m8.65 kB[39m[37m[2m | [22m                [36m2.56 kB[39m[37m[39m
+[37m[32mchunk-R5DPLDG7.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m8.64 kB[39m[37m[2m | [22m                [36m1.65 kB[39m[37m[39m
+[37m[32mchunk-DA4TFMSN.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m8.02 kB[39[39m[37mm[2m | [22m                [36m2.48 kB[39m[37m[39m
+[37m[32mchunk-CLJXGKV4.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m7.42 kB[39m[37m[2m | [22m                [36m2.75 kB[39m[37m[39m
+[37m[32mchunk-MJ3LRZ7Z.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m6.45 kB[39m[37m[2m | [22m                [36m2.01 kB[39m[37m[39m
+[37m[32mchunk-4O7RRHIW.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m5.60 kB[39m[37m[2m | [22m                [36m1.83 kB[39m[37m[39m
+[37m[32mchunk-5MOAJE2N.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m4.68 kB[39m[37m[2m | [22m                [36m1.56 kB[39m[37m[39m
+[37m[32mchunk-GJ65LCOO.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m4.57 kB[39m[37m[2m | [22m                [36m1.58 kB[39m[37m[39m
+[37m[32mchunk-XEN6CZWU.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m4.42 kB[39m[37m[2m | [22m              [36m994 bytes[39m[37m[39m
+[37m[32mchunk-PXI6KADO.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m4.00 kB[39m[37m[2m | [22m                [36m1.35 kB[39m[37m[39m
+[37m[32mchunk-RVOQFDXM.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m2.78 kB[39m[37m[2m | [22m              [36m843 bytes[39m[37m[39m
+[37m[32mchunk-M2JNSTDF.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.87 kB[39m[37m[2m | [22m              [36m744 bytes[39m[37m[39m
+[37m[32mchunk-N65NP4Q4.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.55 kB[39m[37m[2m | [22m              [36m573 bytes[39m[37m[39m
+[37m[32mchunk-XGDJBQ45.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.30 kB[39m[37m[2m | [22m              [36m479 bytes[39m[37m[39m
+[37m[32mchunk-SLOQNYL5.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.17 kB[39m[37m[2m | [22m              [36m547 bytes[39m[37m[39m
+[37m[32mchun[39m[37mk-7RWCIHFI.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.07 kB[39m[37m[2m | [22m              [36m223 bytes[39m[37m[39m
+[37m[32mchunk-YWTPIVO2.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.03 kB[39m[37m[2m | [22m              [36m543 bytes[39m[37m[39m
+[37m[32mchunk-XBWG4U2D.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m899 bytes[39m[37m[2m | [22m              [36m899 bytes[39m[37m[39m
+[37m[32mchunk-6MDQTQU3.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m899 bytes[39m[37m[2m | [22m              [36m899 bytes[39m[37m[39m
+[37m[32mchunk-P4QCZVPU.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m894 bytes[39m[37m[2m | [22m              [36m894 bytes[39m[37m[39m
+[37m[32mchunk-F2V7NTIN.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m805 bytes[39m[37m[2m | [22m              [36m805 bytes[39m[37m[39m
+[37m[32mchunk-VGSZ75CI.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m736 bytes[39m[37m[2m | [22m              [36m736 bytes[39m[37m[39m
+[37m[32mchunk-6WVE3WEG.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m649 bytes[39m[37m[2m | [22m              [36m649 bytes[39m[37m[39m
+[37m[32mchunk-C6U7UPFW.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m623 bytes[39m[37m[2m | [22m              [36m623 bytes[39m[37m[39m
+[37m[32mchunk-EUDCLSSG.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m519 bytes[39m[37m[2m | [22m              [36m519 bytes[39m[37m[39m
+[37m[32mchunk-WXMAR4JF.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m517 bytes[39m[37m[2m | [22m              [36m517 bytes[39m[37m[39m
+[37m[32mchunk-2GXCRYDD.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m505 bytes[39m[37m[2m | [22m              [36m505 bytes[39m[37m[39m
+[37m[32mchunk-LN2X44PN.js[39m[37m    [2m | [22m[2m-[22m            [39m[37m                    [2m | [22m[36m461 bytes[39m[37m[2m | [22m              [36m461 bytes[39m[37m[39m
+[37m[32mchunk-IKZJA5OR.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m435 bytes[39m[37m[2m | [22m              [36m435 bytes[39m[37m[39m
+[37m[32mchunk-YKY7VXPM.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m418 bytes[39m[37m[2m | [22m              [36m418 bytes[39m[37m[39m
+[37m[32mchunk-HSVN6CVL.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m376 bytes[39m[37m[2m | [22m              [36m376 bytes[39m[37m[39m
+[37m[32mchunk-GLAX5POG.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m252 bytes[39m[37m[2m | [22m              [36m252 bytes[39m[37m[39m
+[37m[32mchunk-4OR6355P.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m247 bytes[39m[37m[2m | [22m              [36m247 bytes[39m[37m[39m
+[37m[32mchunk-KK5PNHXM.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m193 bytes[39m[37m[2m | [22m              [36m193 bytes[39m[37m[39m
+[37m[32mchunk-2OPHV53W.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m186 bytes[39m[37m[2m | [22m              [36m186 bytes[39m[37m[39m
+[37m[32mchunk-MJ3GEGHP.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m170 bytes[39m[37m[2m | [22m              [36m170 bytes[39m[37m[39m
+[37m[32mchunk-SP47RG5E.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m161 bytes[39m[37m[2m | [22m              [36m161 bytes[39m[37m[39m
+[37m[32mchunk-5TBZLQ4B.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m115 bytes[39m[37m[2m | [22m              [36m115 bytes[39m[37m[39m
+[37m[32mchunk-3RK6DDJD.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m0 bytes[39m[37m[2m | [22m                [36m0 bytes[39m[37m[39m
+[37m[39m
+[37m[1m [22m                    [2m | [22m[1mInitial total[22m                    [2m | [22m  [1m1.88 MB[22m[2m |[39m[37m [22m              [1m458.32 kB[22m[39m
+[37m[39m
+[37m[1mLazy chunk files[22m     [2m | [22m[1mNames[22m                            [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m[39m
+[37m[32mchunk-TBEN2BFM.js[39m[37m    [2m | [22m[2mflow-designer-module[22m             [2m | [22m[36m300.18 kB[39m[37m[2m | [22m               [36m44.27 kB[39m[37m[39m
+[37m[32mchunk-Y5KDSZ2C.js[39m[37m    [2m | [22m[2msettings-module[22m                  [2m | [22m[36m205.38 kB[39m[37m[2m | [22m               [36m26.44 kB[39m[37m[39m
+[37m[32mchunk-RU6WVELH.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m161.28 kB[39m[37m[2m | [22m               [36m26.75 kB[39m[37m[39m
+[37m[32mchunk-LDYS2E6Q.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m156.65 kB[39m[37m[2m | [22m               [36m37.29 kB[39m[37m[39m
+[37m[32mchunk-TPWCEJYI.js[39m[37m    [2m | [22m[2msummary-module[22m                   [2m | [22m[36m154.75 kB[39m[37m[2m | [22m               [36m17.18 kB[39m[37m[39m
+[37m[32mchunk-ZOL7OROG.js[39m[37m    [2m | [22m[2mcanvas-module[22m                    [2m | [22m[36m127.70 kB[39m[37m[2m | [22m               [36m23.85 kB[39m[37m[39m
+[37m[32mchunk-STFVY4X2.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m108.95 kB[39m[37m[2m | [22m               [36m19.27 kB[39m[37m[39m
+[37m[32mchunk-M3IOA5VB.js[39m[37m    [2m | [22m[2mprovenance-module[22m                [2m | [22m [36m81.51 kB[39m[37m[2m | [22m               [36m17.34 kB[39m[37m[39m
+[37m[32mchunk-G2LSY6ZZ.js[39m[37m    [2m | [22m[2mdocumentation-module[22m             [2m | [22m [36m79.28 kB[39m[37m[2m | [22m               [36m13.78 kB[39m[37m[39m
+[37m[32mchunk-3ER5YYJU.js[39m[37m    [2m | [22m[2mcluster-module[22m                   [2m | [22m [36m74.98 kB[39m[37m[2m | [22m               [36m11.05 kB[39m[37m[39m
+[37m[32mchunk-JT3OTZ7P.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m56.20 kB[39m[37m[2m | [22m                [36m8.59 kB[39m[37m[39m
+[37m[32mchunk-YRYKMWAZ[39m[37m.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m50.52 kB[39m[37m[2m | [22m               [36m10.93 kB[39m[37m[39m
+[37m[32mchunk-LWW7Q5WJ.js[39m[37m    [2m | [22m[2musers-module[22m                     [2m | [22m [36m44.44 kB[39m[37m[2m | [22m                [36m9.77 kB[39m[37m[39m
+[37m[32mchunk-YJOSTD57.js[39m[37m    [2m | [22m[2mbulletins-module[22m                 [2m | [22m [36m36.13 kB[39m[37m[2m | [22m                [36m7.99 kB[39m[37m[39m
+[37m[32mchunk-3BKYFC77.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m35.86 kB[39m[37m[2m | [22m                [36m7.59 kB[39m[37m[39m
+[37m[32mchunk-UG5AQZFT.js[39m[37m    [2m | [22m[2mflow-configuration-history-module[22m[2m | [22m [36m33.34 kB[39m[37m[2m | [22m                [36m8.32 kB[39m[37m[39m
+[37m[32mchunk-MPHZIYQR.js[39m[37m    [2m | [22m[2mqueue-module[22m                     [2m | [22m [36m32.33 kB[39m[37m[2m | [22m                [36m7.43 kB[39m[37m[39m
+[37m[32mchunk-NOHWRVHS.js[39m[37m    [2m | [22m[2mmanage-remote-ports-module[22m       [2m | [22m [36m26.51 kB[39m[37m[2m | [22m                [36m6.67 kB[39m[37m[39m
+[37m[32mchunk-YQ5KMLQF.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m26.01 kB[39m[37m[2m | [22m                [36m6.42 kB[39m[37m[39m
+[37m[32mchunk-BXQR3TLF.js[39m[37m    [2m | [22m[2mparameter-contexts-module[22m        [2m | [22m [36m24.83 kB[39m[37m[2m | [22m                [36m6.03 kB[39m[37m[39m
+[37m[32mchunk-YICVJYR4.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m20.04 kB[39m[37m[2m | [22m                [36m4.74 kB[39m[37m[39m
+[37m[32mchunk-CTZIX2KR.js[39m[37m    [2m | [22m[2maccess-policies-module[22m           [2m | [22m [36m19.45 kB[39m[37m[2m | [22m                [36m4.88 kB[39m[37m[39m
+[37m[32mchunk-NNABFSZE.js[39m[37m    [2m | [22m[2mprism[22m                            [2m | [22m [36m19.00 kB[39m[37m[2m | [22m                [36m6.51 kB[39m[37m[39m
+[37m[32mchunk-DZW55YYS.js[39m[37m    [2m | [22m[2m-[22m                      [39m
+[37m          [2m | [22m [36m15.82 kB[39m[37m[2m | [22m                [36m3.85 kB[39m[37m[39m
+[37m[32mchunk-KGY4VHWS.js[39m[37m    [2m | [22m[2mcomponent-access-policies-module[22m [2m | [22m [36m15.82 kB[39m[37m[2m | [22m                [36m4.19 kB[39m[37m[39m
+[37m[32mchunk-JHS6BP4X.js[39m[37m    [2m | [22m[2mcounters-module[22m                  [2m | [22m [36m15.81 kB[39m[37m[2m | [22m                [36m4.44 kB[39m[37m[39m
+[37m[32mchunk-RCO5I6LG.js[39m[37m    [2m | [22m[2mcontent-viewer-module[22m            [2m | [22m [36m15.16 kB[39m[37m[2m | [22m                [36m4.61 kB[39m[37m[39m
+[37m[32mchunk-NZVWDW42.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m14.55 kB[39m[37m[2m | [22m                [36m3.40 kB[39m[37m[39m
+[37m[32mchunk-6FDB6P7M.js[39m[37m    [2m | [22m[2mglobal-access-policies-module[22m    [2m | [22m [36m13.50 kB[39m[37m[2m | [22m                [36m3.60 kB[39m[37m[39m
+[37m[32mchunk-FUHECM66.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m [36m12.61 kB[39m[37m[2m | [22m                [36m3.32 kB[39m[37m[39m
+[37m[32mchunk-KOZQ2DEZ.js[39m[37m    [2m | [22m[2mcontroller-services-module[22m       [2m | [22m  [36m9.37 kB[39m[37m[2m | [22m                [36m2.72 kB[39m[37m[39m
+[37m[32mchunk-SNEIQSPW.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m9.06 kB[39m[37m[2m | [22m                [36m2.08 kB[39m[37m[39m
+[37m[32mchunk-EMCPQIV4.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m8.24 kB[39m[37m[2m | [22m                [36m2.07 kB[39m[37m[39m
+[37m[32mchunk-O37JN57W.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m8.17 kB[39m[37m[2m | [22m                [36m2.15 kB[39m[37m[39m
+[37m[32mchunk-V7WUCYYL.js[39m[37m    [2m | [22m[2mlogin-module[22m                     [2m | [22m  [36m6.32 kB[39m[37m[2m | [22m                [36m2.32 kB[39m[37m[39m
+[37m[32mchunk-VWRO5XA4.js[39m[37m    [2m | [22m[2mprism-bash[22m                       [2m | [22m  [36m6.14 kB[39m[37m[2m | [22m   [39m[37m             [36m2.63 kB[39m[37m[39m
+[37m[32mchunk-3MI4JVZV.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m4.85 kB[39m[37m[2m | [22m                [36m1.72 kB[39m[37m[39m
+[37m[32mchunk-HTMW6LII.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m3.50 kB[39m[37m[2m | [22m                [36m1.04 kB[39m[37m[39m
+[37m[32mchunk-TYBZWWA7.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m3.40 kB[39m[37m[2m | [22m                [36m1.23 kB[39m[37m[39m
+[37m[32mchunk-WNAH3VOJ.js[39m[37m    [2m | [22m[2mprism-sql[22m                        [2m | [22m  [36m3.26 kB[39m[37m[2m | [22m                [36m1.63 kB[39m[37m[39m
+[37m[32mchunk-URGGRVOA.js[39m[37m    [2m | [22m[2mprism-java[22m                       [2m | [22m  [36m2.81 kB[39m[37m[2m | [22m                [36m1.06 kB[39m[37m[39m
+[37m[32mchunk-RRYMYFI2.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m2.64 kB[39m[37m[2m | [22m              [36m956 bytes[39m[37m[39m
+[37m[32mchunk-PQNC6GY5.js[39m[37m    [2m | [22m[2mprism-line-numbers[22m               [2m | [22m  [36m2.60 kB[39m[37m[2m | [22m              [36m956 bytes[39m[37m[39m
+[37m[32mchunk-6ASL4625.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m2.24 kB[39m[37m[2m | [22m              [36m796 bytes[39m[37m[39m
+[37m[32mchunk-6BHQXFMN.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m2.22 kB[39m[37m[2m | [22m              [36m881 bytes[39m[37m[39m
+[37m[32mchunk-4N7YJFMY.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m2.05 kB[39m[37m[2m | [22m              [36m894 bytes[39m[37m[39m
+[37m[32mchunk-C45M6YL5.js[39m[37m    [2m | [22m[2mprism-yaml[22m                       [2m | [22m  [36m1.94 kB[39m[37m[2m | [22m              [36m781 bytes[39m[37m[39m
+[37m[32mchunk-RESVGN2Z.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.91 kB[39m[37m[2m | [22m              [36m697 bytes[39m[37m[39m
+[37m[32mchunk-VA5PCDKS.js[3[39m[37m9m    [2m | [22m[2mprism-groovy[22m                     [2m | [22m  [36m1.61 kB[39m[37m[2m | [22m              [36m759 bytes[39m[37m[39m
+[37m[32mchunk-B4ZME5QJ.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.51 kB[39m[37m[2m | [22m              [36m529 bytes[39m[37m[39m
+[37m[32mchunk-KIRG7LXI.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.37 kB[39m[37m[2m | [22m              [36m553 bytes[39m[37m[39m
+[37m[32mchunk-I6WDPACJ.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.26 kB[39m[37m[2m | [22m              [36m598 bytes[39m[37m[39m
+[37m[32mchunk-FX2LFMAZ.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m1.12 kB[39m[37m[2m | [22m              [36m565 bytes[39m[37m[39m
+[37m[32mchunk-LUU7633C.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m975 bytes[39m[37m[2m | [22m              [36m975 bytes[39m[37m[39m
+[37m[32mchunk-D2UEFXC7.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m668 bytes[39m[37m[2m | [22m              [36m668 bytes[39m[37m[39m
+[37m[32mchunk-Z33O7VJV.js[39m[37m    [2m | [22m[2mprism-json[22m                       [2m | [22m[36m450 bytes[39m[37m[2m | [22m              [36m450 bytes[39m[37m[39m
+[37m[32mchunk-DV3LLI2U.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m369 bytes[39m[37m[2m | [22m              [36m369 bytes[39m[37m[39m
+[37m[32mchunk-XRZV2PA2.js[39m[37m    [2m | [22m[2mprism-xml-doc[22m                    [2m | [22m[36m306 bytes[39m[37m[2m | [22m              [36m306 bytes[39m[37m[39m
+[37m[32mchunk-CS6KSGVY.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m269 bytes[39m[37m[2m | [22m              [36m269 bytes[39m[37m[39m
+[37m[32mchunk-NQ6DJXX4.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m[36m218 bytes[39m[37m[2m | [22m              [36m218 bytes[39m[37m[39m
+[37m[32mchunk-NBRVMADL.js[39m[37m    [2m | [22m[2m-[22m                            [39m[37m    [2m | [22m[36m216 bytes[39m[37m[2m | [22m              [36m216 bytes[39m[37m[39m
+[37m[32mchunk-BYXBJQAS.js[39m[37m    [2m | [22m[2m-[22m                                [2m | [22m  [36m0 bytes[39m[37m[2m | [22m                [36m0 bytes[39m[37m[39m
+[37m[39m
+[37mApplication bundle generation complete. [110.062 seconds][39m
+[37m[39m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mapps/nifi/src/app/pages/flow-designer/ui/canvas/canvas.component.scss exceeded maximum budget. Budget 6.00 kB was not met by 738 bytes with a total of 6.74 kB.[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule 'prismjs/components/prism-bash' used by 'libs/shared/src/services/prism-loader.service.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule 'prismjs/components/prism-json' used by 'libs/shared/src/services/prism-loader.service.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule 'prismjs/components/prism-java' used by 'libs/shared/src/services/prism-loader.service.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule 'prismjs/components/prism-groovy' used by 'libs/shared/src/services/prism-loader.service.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule 'prismjs/components/prism-xml-doc' used by 'libs/shared/src/services/prism-loader.service.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule 'prismjs/components/prism-yaml' used by 'libs/sha[39m[22m
+[1m[33mred/src/services/prism-loader.service.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule 'prismjs/components/prism-sql' used by 'libs/shared/src/services/prism-loader.service.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule 'prismjs' used by 'libs/shared/src/services/prism-loader.service.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mModule 'prismjs/plugins/line-numbers/prism-line-numbers' used by 'libs/shared/src/services/prism-loader.service.ts' is not ESM[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m  CommonJS or AMD dependencies can cause optimization bailouts.[39m[22m
+[1m[33m  For more information see: [4mhttps://angular.dev/tools/cli/build#configuring-commonjs-dependencies[0m[39m[22m
+[1m[33m[39m[22m
+[1m[33m[39m[22m
+[37mOutput location: C:\Projetos\nifi-2.6.0\nifi-frontend\src\main\frontend\dist\nifi[39m
+[37m[39m
+
+
+
+ NX   Successfully ran target build for project nifi and 2 tasks it depends on
+
+

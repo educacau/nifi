@@ -1,0 +1,282 @@
+<!--
+  ~ Licensed to the Apache Software Foundation (ASF) under one or more
+  ~ contributor license agreements.  See the NOTICE file distributed with
+  ~ this work for additional information regarding copyright ownership.
+  ~ The ASF licenses this file to You under the Apache License, Version 2.0
+  ~ (the "License"); you may not use this file except in compliance with
+  ~ the License.  You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<div class="flex flex-col">
+    <nav class="nifi-navigation select-none" role="navigation" aria-label="Main navigation">
+        <div class="flex justify-between items-center h-[64px] pl-4">
+            <div class="flex">
+                <div class="h-[64px] w-[112px] mr-6 relative">
+                    <img
+                        ngSrc="assets/icons/nifi-logo.svg"
+                        fill
+                        priority
+                        alt="NiFi Logo - Go to Canvas"
+                        class="pointer"
+                        [routerLink]="getCanvasLink()"
+                        tabindex="0"
+                        role="link"
+                        aria-label="Navigate to Canvas home" />
+                </div>
+                <ng-content></ng-content>
+            </div>
+            @if (currentUser(); as user) {
+                <div class="flex justify-between items-center gap-x-1">
+                    <div class="flex flex-col justify-between items-end gap-y-1" role="region" aria-label="User account">
+                        @if (!user.anonymous) {
+                            <div class="current-user" role="status" aria-label="Current user">{{ user.identity }}</div>
+                        }
+                        @if (allowLogin(user)) {
+                            <a href="#" aria-label="Log in to NiFi">log in</a>
+                        }
+                        @if (user.logoutSupported) {
+                            <a (click)="logout()" aria-label="Log out from NiFi" role="button" tabindex="0">log out</a>
+                        }
+                    </div>
+                    <button
+                        mat-button
+                        [matMenuTriggerFor]="globalMenu"
+                        class="global-menu-icon global-menu"
+                        aria-label="Open global menu"
+                        aria-haspopup="true">
+                        <i class="fa fa-navicon text-[32px]" aria-hidden="true"></i>
+                    </button>
+                    <mat-menu #globalMenu="matMenu" xPosition="before" aria-label="Global navigation menu">
+                        <button mat-menu-item class="global-menu-item" [routerLink]="getCanvasLink()" aria-label="Go to Canvas">
+                            <i class="icon icon-drop primary-color mr-2" aria-hidden="true"></i>
+                            Canvas
+                        </button>
+                        <mat-divider></mat-divider>
+                        <button mat-menu-item class="global-menu-item" [routerLink]="['/summary']" aria-label="Go to Summary page">
+                            <i class="fa fa-table primary-color mr-2" aria-hidden="true"></i>
+                            Summary
+                        </button>
+                        <button
+                            mat-menu-item
+                            class="global-menu-item"
+                            [routerLink]="['/counters']"
+                            [disabled]="!user.countersPermissions.canRead"
+                            [attr.aria-label]="user.countersPermissions.canRead ? 'Go to Counter page' : 'Counter page - No read permission'">
+                            <i class="icon icon-counter primary-color mr-2" aria-hidden="true"></i>
+                            Counter
+                        </button>
+                        <button mat-menu-item class="global-menu-item" [routerLink]="['/bulletins']" aria-label="Go to Bulletin Board">
+                            <i class="fa fa-sticky-note-o primary-color mr-2" aria-hidden="true"></i>
+                            Bulletin Board
+                        </button>
+                        <mat-divider></mat-divider>
+                        <button
+                            mat-menu-item
+                            class="global-menu-item"
+                            [routerLink]="['/provenance']"
+                            [disabled]="!user.provenancePermissions.canRead"
+                            [attr.aria-label]="user.provenancePermissions.canRead ? 'Go to Data Provenance' : 'Data Provenance - No read permission'">
+                            <i class="icon icon-provenance primary-color mr-2" aria-hidden="true"></i>
+                            Data Provenance
+                        </button>
+                        <mat-divider></mat-divider>
+                        <button
+                            mat-menu-item
+                            class="global-menu-item"
+                            [routerLink]="['/settings']"
+                            [disabled]="!user.controllerPermissions.canRead"
+                            [attr.aria-label]="user.controllerPermissions.canRead ? 'Go to Controller Settings' : 'Controller Settings - No read permission'">
+                            <i class="fa fa-wrench primary-color mr-2" aria-hidden="true"></i>
+                            Controller Settings
+                        </button>
+                        <button mat-menu-item class="global-menu-item" [routerLink]="['/parameter-contexts']" aria-label="Go to Parameter Contexts">
+                            <i class="fa fa-list-alt primary-color mr-2" aria-hidden="true"></i>
+                            Parameter Contexts
+                        </button>
+                        @if (clusterSummary()?.clustered) {
+                            <button
+                                mat-menu-item
+                                class="global-menu-item"
+                                [disabled]="!user.controllerPermissions.canRead"
+                                [routerLink]="['/cluster']"
+                                [attr.aria-label]="user.controllerPermissions.canRead ? 'Go to Cluster' : 'Cluster - No read permission'">
+                                <i class="fa fa-cubes primary-color mr-2" aria-hidden="true"></i>
+                                Cluster
+                            </button>
+                        }
+                        <button mat-menu-item class="global-menu-item" [routerLink]="['/flow-configuration-history']" aria-label="Go to Flow Configuration History">
+                            <i class="fa fa-history primary-color mr-2" aria-hidden="true"></i>
+                            Flow Configuration History
+                        </button>
+                        <button mat-menu-item class="global-menu-item" (click)="viewNodeStatusHistory()" aria-label="View Node Status History">
+                            <i class="fa fa-area-chart primary-color mr-2" aria-hidden="true"></i>
+                            Node Status History
+                        </button>
+
+                        @if (!clusterSummary()?.clustered) {
+                            <button
+                                mat-menu-item
+                                class="global-menu-item"
+                                [disabled]="!user.systemPermissions.canRead"
+                                (click)="viewSystemDiagnostics()"
+                                [attr.aria-label]="user.systemPermissions.canRead ? 'View System Diagnostics' : 'System Diagnostics - No read permission'">
+                                <i class="fa mr-2" aria-hidden="true"></i>
+                                System Diagnostics
+                            </button>
+                        }
+                        @if (flowConfiguration(); as flowConfig) {
+                            @if (flowConfig.supportsManagedAuthorizer) {
+                                <mat-divider></mat-divider>
+                                <button
+                                    mat-menu-item
+                                    class="global-menu-item"
+                                    [routerLink]="['/users']"
+                                    [disabled]="!user.tenantsPermissions.canRead"
+                                    [attr.aria-label]="user.tenantsPermissions.canRead ? 'Go to Users' : 'Users - No read permission'">
+                                    <i class="fa fa-users primary-color mr-2" aria-hidden="true"></i>
+                                    Users
+                                </button>
+                                <button
+                                    mat-menu-item
+                                    class="global-menu-item"
+                                    [routerLink]="['/access-policies', 'global']"
+                                    [disabled]="
+                                        !user.tenantsPermissions.canRead ||
+                                        !user.policiesPermissions.canRead ||
+                                        !user.policiesPermissions.canWrite
+                                    "
+                                    [attr.aria-label]="(user.tenantsPermissions.canRead && user.policiesPermissions.canRead && user.policiesPermissions.canWrite) ? 'Go to Access Policies' : 'Access Policies - Insufficient permissions'">
+                                    <i class="fa fa-key primary-color mr-2" aria-hidden="true"></i>
+                                    Policies
+                                </button>
+                                <mat-divider></mat-divider>
+                            }
+                        }
+                        <button mat-menu-item class="global-menu-item" [routerLink]="['/documentation']" aria-label="Go to Help documentation">
+                            <i class="fa fa-question-circle primary-color mr-2" aria-hidden="true"></i>
+                            Help
+                        </button>
+                        <button mat-menu-item class="global-menu-item" (click)="viewAbout()" aria-label="View about information">
+                            <i class="fa fa-info-circle primary-color mr-2" aria-hidden="true"></i>
+                            About
+                        </button>
+                        <button mat-menu-item [matMenuTriggerFor]="theming" aria-label="Change appearance theme" aria-haspopup="true">
+                            <i class="fa mr-2" aria-hidden="true"></i>
+                            Appearance
+                        </button>
+                        <button mat-menu-item [matMenuTriggerFor]="animations" aria-label="Configure animations" aria-haspopup="true">
+                            <i class="fa mr-2" aria-hidden="true"></i>
+                            Animations
+                        </button>
+                    </mat-menu>
+                    <mat-menu #theming="matMenu" xPosition="before" aria-label="Theme selection">
+                        <button
+                            mat-menu-item
+                            class="global-menu-item"
+                            (click)="toggleTheme(LIGHT_THEME)"
+                            [attr.aria-pressed]="theme === LIGHT_THEME"
+                            aria-label="Switch to light theme">
+                            @if (theme === LIGHT_THEME) {
+                                <i class="fa fa-check primary-color mr-2" aria-hidden="true"></i>
+                            }
+                            @if (theme !== LIGHT_THEME) {
+                                <i class="fa mr-2" aria-hidden="true"></i>
+                            }
+                            Light
+                        </button>
+                        <button
+                            mat-menu-item
+                            class="global-menu-item"
+                            (click)="toggleTheme(DARK_THEME)"
+                            [attr.aria-pressed]="theme === DARK_THEME"
+                            aria-label="Switch to dark theme">
+                            @if (theme === DARK_THEME) {
+                                <i class="fa fa-check primary-color mr-2" aria-hidden="true"></i>
+                            }
+                            @if (theme !== DARK_THEME) {
+                                <i class="fa mr-2" aria-hidden="true"></i>
+                            }
+                            Dark
+                        </button>
+                        <button
+                            mat-menu-item
+                            class="global-menu-item"
+                            (click)="toggleTheme(OS_SETTING)"
+                            [attr.aria-pressed]="theme === OS_SETTING || theme === null"
+                            aria-label="Use device theme setting">
+                            @if (theme === OS_SETTING || theme === null) {
+                                <i class="fa fa-check primary-color mr-2" aria-hidden="true"></i>
+                            }
+                            @if (theme !== OS_SETTING && theme !== null) {
+                                <i class="fa mr-2" aria-hidden="true"></i>
+                            }
+                            Device
+                        </button>
+                    </mat-menu>
+                    <mat-menu #animations="matMenu" xPosition="before" aria-label="Animation settings">
+                        <button
+                            mat-menu-item
+                            class="global-menu-item"
+                            (click)="toggleAnimations('false')"
+                            [attr.aria-pressed]="disableAnimations === 'false'"
+                            aria-label="Enable animations">
+                            @if (disableAnimations === 'false') {
+                                <i class="fa fa-check primary-color mr-2" aria-hidden="true"></i>
+                            } @else {
+                                <i class="fa mr-2" aria-hidden="true"></i>
+                            }
+                            Enabled
+                        </button>
+                        <button
+                            mat-menu-item
+                            class="global-menu-item"
+                            (click)="toggleAnimations('true')"
+                            [attr.aria-pressed]="disableAnimations === 'true'"
+                            aria-label="Disable animations">
+                            @if (disableAnimations === 'true') {
+                                <i class="fa fa-check primary-color mr-2" aria-hidden="true"></i>
+                            } @else {
+                                <i class="fa mr-2" aria-hidden="true"></i>
+                            }
+                            Disabled
+                        </button>
+                        <button
+                            mat-menu-item
+                            class="global-menu-item"
+                            (click)="toggleAnimations()"
+                            [attr.aria-pressed]="disableAnimations === null"
+                            aria-label="Use device animation setting">
+                            @if (disableAnimations === null) {
+                                <i class="fa fa-check primary-color mr-2" aria-hidden="true"></i>
+                            } @else {
+                                <i class="fa mr-2" aria-hidden="true"></i>
+                            }
+                            Device
+                        </button>
+                    </mat-menu>
+                </div>
+            }
+        </div>
+    </nav>
+    @if (backNavigation(); as navigation) {
+        <div class="pl-2 py-2" role="navigation" aria-label="Breadcrumb navigation">
+            <a
+                (click)="popBackNavigation()"
+                [routerLink]="navigation.route"
+                [attr.aria-label]="'Go back to ' + navigation.context"
+                role="link"
+                tabindex="0">
+                <i class="fa fa-arrow-left primary-color mr-2" aria-hidden="true"></i>
+                Back to {{ navigation.context }}
+            </a>
+        </div>
+    }
+</div>

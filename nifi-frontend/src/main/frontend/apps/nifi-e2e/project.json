@@ -1,0 +1,25 @@
+{
+    "name": "nifi-e2e",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "projectType": "application",
+    "sourceRoot": "apps/nifi-e2e/src",
+    "implicitDependencies": ["nifi"],
+    "targets": {
+        "e2e": {
+            "executor": "@nx/playwright:playwright",
+            "outputs": ["{workspaceRoot}/dist/apps/nifi-e2e/playwright-report"],
+            "options": {
+                "config": "apps/nifi-e2e/playwright.config.ts",
+                "devServerTarget": "nifi:serve"
+            },
+            "configurations": {
+                "ci": {
+                    "ci": true,
+                    "headed": false,
+                    "reporter": "github"
+                }
+            }
+        }
+    },
+    "tags": []
+}
